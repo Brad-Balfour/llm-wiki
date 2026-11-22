@@ -4,7 +4,22 @@ The `LLM-Wiki-Car` Project creates TLDR queues and plays them during Brad’s
 commute. Its Instructions control playback. The `session-export.md` source
 controls what the phone sends for nightly intake.
 
-## Install the compact handoff
+## Trial the state diagram in Voice
+
+For the [#196](https://github.com/Brad-Balfour/llm-wiki/issues/196) trial, replace
+only the Project Instructions with `chatgpt-project/CHATGPT_CAR_QUEUE_PROMPT.md`
+and reopen them to verify the saved text. Keep `voice-playback.py` in Sources
+for rollback.
+
+In a Voice commute, compare the sweep and item reads with the queue strings.
+Try `next`, `back`, and a jump before and after discussion. At the last item,
+check that Voice waits and that another `next` keeps the item selected. End
+the commute and check for the bundle download.
+
+To roll back, restore [Prompt 5.2](https://github.com/Brad-Balfour/llm-wiki/blob/dfecda7/chatgpt-project/CHATGPT_CAR_QUEUE_PROMPT.md)
+in Project Instructions.
+
+## Prompt 5.2 compact handoff installation
 
 Prompt 5.2 uses the compact v2 handoff and the v4 playback/reference pair. Install from the merged revision.
 
@@ -12,8 +27,7 @@ Prompt 5.2 uses the compact v2 handoff and the v4 playback/reference pair. Insta
    `schema/commute-session-bundle-v2.schema.json` and replace
    `chatgpt-project/session-export.md` with the merged copy. Retire only the
    old `commute-session-bundle-v1.schema.json` export schema from Sources.
-2. Replace the Project Instructions with the exact merged
-   `chatgpt-project/CHATGPT_CAR_QUEUE_PROMPT.md`.
+2. Replace the Project Instructions with the exact merged Prompt 5.2 linked above.
 3. Reopen the Instructions and verify the saved text. Check that Sources has
    one copy each of the v2 schema and updated `session-export.md`. Record the
    installed versions and verification date on the PR. Keep the weekday queue Task,
