@@ -7,9 +7,12 @@ controls what the phone sends for nightly intake.
 ## Install Prompt 5.3
 
 Replace the Project Instructions with `chatgpt-project/CHATGPT_CAR_QUEUE_PROMPT.md`
-from the merged revision and reopen them to verify the saved text. Prompt 5.3
-uses `voice-playback.py` for article selection and `session-export.md` for
-captures and export. Keep both files in Sources.
+from the merged revision. Reopen them to verify the saved text and record the
+installed version and date on the PR.
+
+Keep `chatgpt-project/voice-playback.py` in Project Sources for article
+selection. Captures and export use `chatgpt-project/session-export.md` and
+`schema/commute-session-bundle-v2.schema.json` from Sources.
 
 In a Voice commute, compare the sweep and item reads with the queue strings.
 Try `next`, `back`, and a jump before and after discussion. At the last item,
@@ -19,37 +22,15 @@ the commute and check for the bundle download.
 To roll back, restore [Prompt 5.2](https://github.com/Brad-Balfour/llm-wiki/blob/dfecda7/chatgpt-project/CHATGPT_CAR_QUEUE_PROMPT.md)
 in Project Instructions.
 
-## Prompt 5.2 compact handoff installation
-
-Prompt 5.2 uses the compact v2 handoff and the v4 playback/reference pair. Install from the merged revision.
-
-1. In `LLM-Wiki-Car` Sources, upload
-   `schema/commute-session-bundle-v2.schema.json` and replace
-   `chatgpt-project/session-export.md` with the merged copy. Retire only the
-   old `commute-session-bundle-v1.schema.json` export schema from Sources.
-2. Replace the Project Instructions with the exact merged Prompt 5.2 linked above.
-3. Reopen the Instructions and verify the saved text. Check that Sources has
-   one copy each of the v2 schema and updated `session-export.md`. Record the
-   installed versions and verification date on the PR. Keep the weekday queue Task,
-   generation instructions, classifier, profile, playback helper, and queue
-   schemas on their existing versions.
-
-For rollback, restore the previous Instructions and `session-export.md`, and
-restore the v1 schema from the pre-change revision. Keep any pending v2 exports
-for intake. The [earlier installation record](https://github.com/Brad-Balfour/llm-wiki/blob/ad5c341/chatgpt-project/README.md)
-records the September 4 verification of Prompt 4.2 and the later Prompt 5.1
-Python playback candidate. The candidate’s installation was not recorded there.
-
 ## Weekday queue generation
 
 The scheduled Task and manual Project chat use the queue generation prompt for
 that queue version. For v4 the files are `WEEKDAY_TLDR_QUEUE_TASK_PROMPT_V4.md`
 and `queue-generation-v4.md`. The Project uses `tldr-commute-playback-v4.schema.json`
 and `tldr-commute-reference-v4.schema.json` for the pair, plus the classifier,
-interest profile, and routing rules in `schema/`. The Python playback prompt
-also uses `voice-playback.py` as a Project source. When the scheduled Task
-fails to create the files, use the same generation prompt in a manual Project
-chat. The [prior installation and rollback instructions](https://github.com/Brad-Balfour/llm-wiki/blob/ad5c341/chatgpt-project/README.md)
+interest profile, and routing rules in `schema/`. When the scheduled Task fails
+to create the files, use the same generation prompt in a manual Project chat.
+The [prior installation and rollback instructions](https://github.com/Brad-Balfour/llm-wiki/blob/ad5c341/chatgpt-project/README.md)
 cover the v3 and v4 queue configurations.
 
 ## Nightly handoff format
