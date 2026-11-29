@@ -4773,3 +4773,72 @@ the final advance was encoded as a move beyond the last item. Both Dev
 snapshot objects independently matched the downloaded playback and reference
 objects. The invalid transition remains a playback and export issue. It
 supplies no wiki edit.
+
+## November 22–23: six compact sessions and three saves
+
+The November 23 Dev commute saved Modern Web Guidance 1.0 from the
+November 18 edition, a second reference to the existing wiki page. The
+November 17 AI session saved the Gemini Notebook interactive-sites
+announcement with a discussion about a URL-to-audio workflow, and Addy
+Osmani's account of how the Claude Code team verifies changes. The Notebook
+entry records desktop batch URL import, mobile Audio Overview generation
+and playback, and the documented Enterprise API. The verification entry
+preserves the questions about generated inputs, migration comparisons,
+review independence, commit gates and incident replay.
+
+Work and Safari agreed on six Library export IDs. The six compact exports
+contained 36 events and used six distinct queue/reference pairs. Two
+different November 23 morning sessions used the same minute-based name,
+with a suffix on one Library row. The grouped importer accepted five and
+rejected the other when it canonicalized the filenames. Running the
+rejected original separately with its own queue and reference recovered
+both AI saves. No raw exports were changed.
+
+Across the two validation results, the 36 events comprised three saves,
+nine general captures and 24 quality incidents. No classifier correction
+was recorded. Reported problems included shortened or substituted queue
+playback, extra or repeated narration, missing spoken output after source
+lookup, unsupported or conflicting author attributions, and a premature
+end-of-queue response. The AI discussion also records repeated drift back
+to interactive sites after the topic changed to audio.
+
+## November 23–24: three compact sessions and one save
+
+Two late November 23 exports and one November 24 morning export used the
+November 19 General, Dev, and AI queues. The Dev session saved Mastra Factory.
+The importer accepted all three sessions and found one save, 18 quality
+incidents, and zero unresolved captures or classifier corrections.
+
+All three sessions reported a problem starting or completing the initial
+sweep. Later incidents included shortened or paraphrased item playback,
+playback of the next headline without a navigation command, and an advance
+command that received an acknowledgment without playback. The General
+session also reports source and attribution claims that the conversation
+did not substantiate. The AI session records a discussion that needed a
+clarification before it addressed the requested examples. The evidence
+establishes what was observed in the responses. The audio handoff and the
+underlying cause remain unverified.
+
+Work and Safari matched all three export IDs. Work also listed a July
+handoff document outside the intake window.
+
+## November 25–27: nine compact sessions and three saves
+
+Safari and Work matched nine export IDs. The importer accepted all nine
+sessions, covering nine queues from four newsletter dates. It recovered three
+wiki saves, one explicit classifier correction, three general captures and
+44 reported quality incidents, with zero unresolved captures.
+
+The recurring playback problems were duplicate or paraphrased sweeps, extra
+lead-ins, omitted or substituted prepared descriptions, and advance commands
+that received an acknowledgment without playback. In the November 26 General
+session, the latter happened on three consecutive advances. In the November 27
+General session, the export records substituted prepared descriptions from
+positions 4 through 11. The exports record response behavior. They do not
+establish the audio handoff, the runtime cause, or measured Voice latency.
+
+The explicit classifier correction promoted the November 20 General item about
+Apple device-control agents to in-depth. A separate Fintech discussion clarified
+that reading a useful prepared summary and investigating the source are distinct
+actions. The item's existing in-depth classification was retained. Two general
+captures were playback directions.
