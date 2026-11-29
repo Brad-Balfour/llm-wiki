@@ -4,12 +4,12 @@ The `LLM-Wiki-Car` Project creates TLDR queues and plays them during Brad’s
 commute. Its Instructions control playback. The `session-export.md` source
 controls what the phone sends for nightly intake.
 
-## Trial the state diagram in Voice
+## Install Prompt 5.3
 
-For the [#196](https://github.com/Brad-Balfour/llm-wiki/issues/196) trial, replace
-only the Project Instructions with `chatgpt-project/CHATGPT_CAR_QUEUE_PROMPT.md`
-and reopen them to verify the saved text. Keep `voice-playback.py` in Sources
-for rollback.
+Replace the Project Instructions with `chatgpt-project/CHATGPT_CAR_QUEUE_PROMPT.md`
+from the merged revision and reopen them to verify the saved text. Prompt 5.3
+uses `voice-playback.py` for article selection and `session-export.md` for
+captures and export. Keep both files in Sources.
 
 In a Voice commute, compare the sweep and item reads with the queue strings.
 Try `next`, `back`, and a jump before and after discussion. At the last item,

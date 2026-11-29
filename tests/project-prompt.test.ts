@@ -9,30 +9,35 @@ test('ChatGPT Project instructions fit the 8,000-character limit', async () => {
   assert.ok(characterCount <= 8_000, `Project prompt has ${characterCount} characters`);
 });
 
-test('Voice trial selects from the queue and reads literal playback', async () => {
+test('Voice uses the state diagram and Python selector for literal playback', async () => {
   const prompt = await readFile('chatgpt-project/CHATGPT_CAR_QUEUE_PROMPT.md', 'utf8');
 
   assert.match(prompt, /```mermaid\nstateDiagram-v2/);
   assert.match(prompt, /`sweep_playback` verbatim/);
-  assert.match(prompt, /uses the loaded JSON directly/);
-  assert.match(prompt, /`next` is `i \+ 1`/);
-  assert.match(prompt, /`previous` or `back` is `i - 1`/);
-  assert.match(prompt, /jump\s+selects a one-based position/);
-  assert.match(prompt, /`items\[i - 1\]\.item_playback` to \*\*Speak\*\*/);
-  assert.match(prompt, /supplied string verbatim, including `N of M`/);
+  assert.match(
+    prompt,
+    /GetPlayback\*\* state: invokes the `voice-playback\.py` helper script `select_playback`/
+  );
+  assert.match(
+    prompt,
+    /reads the complete supplied string exactly, including `N of M` and `XX Minutes`/
+  );
   assert.match(prompt, /Speak --> Wait: after every item/);
-  assert.doesNotMatch(prompt, /voice-playback\.py|select_playback|Finished/);
+  assert.doesNotMatch(prompt, /Finished <filename>/);
 });
 
-test('Voice trial keeps its exact queue and uses the reference for discussion', async () => {
+test('Voice keeps its exact queue and uses the reference for discussion', async () => {
   const prompt = await readFile('chatgpt-project/CHATGPT_CAR_QUEUE_PROMPT.md', 'utf8');
 
   assert.match(prompt, /only the exact main Library file/);
   assert.match(prompt, /`YYYYMMDD-tldr\.txt`/);
   for (const suffix of ['-dev', '-ai', '-fintech']) assert.ok(prompt.includes(`\`${suffix}\``));
-  assert.match(prompt, /reopen the same\s+file or stop/);
-  assert.match(prompt, /say why, keep `i`, and wait/);
-  assert.match(prompt, /\*\*Discussion\*\* keeps `i`\. Use the matching `-reference\.txt`/);
+  assert.match(prompt, /reopen the same file/);
+  assert.match(prompt, /try again and re-read it/);
+  assert.match(
+    prompt,
+    /\*\*Discussion\*\* keeps `i` unchanged\. Use the matching `-reference\.txt`/
+  );
 });
 
 test('Voice routes end-of-commute export to the current bundle schema', async () => {
