@@ -1,4 +1,4 @@
-# LLM-Wiki-Car — Prompt 5.3 trial
+# LLM-Wiki-Car — Prompt 5.3
 
 ## Instructions:
 
