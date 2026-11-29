@@ -9,34 +9,35 @@ test('ChatGPT Project instructions fit the 8,000-character limit', async () => {
   assert.ok(characterCount <= 8_000, `Project prompt has ${characterCount} characters`);
 });
 
-test('ChatGPT Project instructions route playback through the Python Project source', async () => {
+test('Voice uses the state diagram and Python selector for literal playback', async () => {
   const prompt = await readFile('chatgpt-project/CHATGPT_CAR_QUEUE_PROMPT.md', 'utf8');
 
-  assert.match(prompt, /Prompt 5\.2 for Queue v4/);
-  assert.match(prompt, /Project source `voice-playback\.py`/);
-  assert.match(prompt, /Load the Project source `voice-playback\.py` into the code tool/);
-  assert.match(prompt, /select_playback\(main, action, current_position, target_position\)/);
-  assert.match(prompt, /begin, next, previous, repeat, or a numbered jump/);
-  assert.match(prompt, /Speak the complete string\s+the function returns, unchanged/);
-  assert.match(prompt, /After reading the final item, say\s+`Finished <filename>\.`/);
-  assert.match(prompt, /do not require another `next`/);
-  assert.match(prompt, /When Brad wants to discuss an article, answer normally/);
-  assert.match(prompt, /Discussion does not change it/);
+  assert.match(prompt, /```mermaid\nstateDiagram-v2/);
+  assert.match(prompt, /`sweep_playback` verbatim/);
+  assert.match(
+    prompt,
+    /GetPlayback\*\* state: invokes the `voice-playback\.py` helper script `select_playback`/
+  );
+  assert.match(
+    prompt,
+    /reads the complete supplied string exactly, including `N of M` and `XX Minutes`/
+  );
+  assert.match(prompt, /Speak --> Wait: after every item/);
+  assert.doesNotMatch(prompt, /Finished <filename>/);
 });
 
-test('ChatGPT Project instructions reopen the exact file and defer reference access', async () => {
+test('Voice keeps its exact queue and uses the reference for discussion', async () => {
   const prompt = await readFile('chatgpt-project/CHATGPT_CAR_QUEUE_PROMPT.md', 'utf8');
 
-  assert.match(prompt, /YYYYMMDD-tldr-dev\.txt/);
-  assert.match(prompt, /YYYYMMDD-tldr-ai\.txt/);
-  assert.match(prompt, /YYYYMMDD-tldr-fintech\.txt/);
-  assert.match(prompt, /reopen the same main file in the\s+Project Library/);
-  assert.match(prompt, /including after discussing an article/);
-  assert.match(prompt, /If the code\s+session resets, reload the Python source/);
-  assert.match(prompt, /open the matching `-reference\.txt` file/);
-  assert.match(prompt, /original-description request, read the complete literal\s+`description`/);
-  assert.match(prompt, /Do not load the reference to start a queue or for ordinary\s+playback/);
-  assert.doesNotMatch(prompt, /main_sha256|Verify that its/);
+  assert.match(prompt, /only the exact main Library file/);
+  assert.match(prompt, /`YYYYMMDD-tldr\.txt`/);
+  for (const suffix of ['-dev', '-ai', '-fintech']) assert.ok(prompt.includes(`\`${suffix}\``));
+  assert.match(prompt, /reopen the same file/);
+  assert.match(prompt, /try again and re-read it/);
+  assert.match(
+    prompt,
+    /\*\*Discussion\*\* keeps `i` unchanged\. Use the matching `-reference\.txt`/
+  );
 });
 
 test('Voice routes end-of-commute export to the current bundle schema', async () => {
@@ -47,7 +48,9 @@ test('Voice routes end-of-commute export to the current bundle schema', async ()
   ]);
   const schema = JSON.parse(schemaText);
 
-  assert.match(prompt, /end-of-commute export, follow `session-export\.md`/);
+  assert.match(prompt, /Hold --> Export: end the commute/);
+  assert.match(prompt, /ReadArticle --> Export: end the commute/);
+  assert.match(prompt, /Follow `session-export\.md` for captures and \*\*Export\*\*/);
   assert.ok(sessionExport.includes('commute-session-bundle-v2.schema.json'));
   assert.ok(sessionExport.includes(schema.properties.schema_version.const));
   for (const field of schema.required) assert.ok(sessionExport.includes(field), field);
