@@ -4842,3 +4842,19 @@ Apple device-control agents to in-depth. A separate Fintech discussion clarified
 that reading a useful prepared summary and investigating the source are distinct
 actions. The item's existing in-depth classification was retained. Two general
 captures were playback directions.
+
+## November 29–December 2 commute intake
+
+The intake found 15 exports covering 13 distinct queue/reference pairs.
+Two November 30 uploads were byte-identical. The importer accepted 14
+sessions and rejected the redundant copy by session ID. It found five
+wiki saves, six general captures, 64 reported quality incidents and no
+unresolved item matches.
+
+The exports record skipped or rewritten prepared playback, repeated
+output, unrequested advances, acknowledgments without playback, and a
+confirmed switch from the selected November 27 General queue to December 1
+Dev. They also record source and attribution claims that lacked supporting
+retrieval evidence in the conversation. One December 1 Fintech session
+could not recover its earlier Voice transcript after repeated export
+attempts. The exact earlier article and any actions remain unknown.

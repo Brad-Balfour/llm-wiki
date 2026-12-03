@@ -7,10 +7,10 @@ aliases: ["The Coming Loop","Hidden Technical Debt of AI Systems: Agent Harness"
 tags: ["ai-agents","agent-harnesses","long-running-agents","software-factories","verification","context-management","feedback-loops"]
 wiki_slug: long-running-agent-harnesses
 created: 2026-08-24
-updated: 2026-10-07
+updated: 2026-12-02
 confidence: medium
 # prettier-ignore
-provenance: [{"source_item_id":"url_1fbd37ebeb0805e9","url":"https://openai.com/index/codex-maxxing-long-running-work/"},{"source_item_id":"url_d3b96db102288163","url":"https://leehanchung.github.io/blogs/2026/05/08/hidden-technical-debt-agent-harness/"},{"source_item_id":"url_2eece697b1d063df","url":"https://lucumr.pocoo.org/2026/6/23/the-coming-loop/"},{"source_item_id":"url_7e29fd14ca16f2a8","url":"https://www.latent.space/p/autoresearch-introspection"},{"source_item_id":"url_6becd8bc303db51e","url":"https://yegge.ai/essays/the-shape-of-things-to-come/"},{"source_item_id":"url_050f975f8d6191b8","url":"https://addyo.substack.com/p/software-factories-light-and-dark"},{"source_item_id":"1a042ecbb2412172-06","url":"https://scott-fryxell.github.io/blog/the-harness-is-the-thing/"},{"source_item_id":"1a0480e09f24878f-13","url":"https://habitat-thinking.github.io/ai-literacy-superpowers/plugins/ai-literacy-superpowers/explanation/harness-engineering/"},{"source_item_id":"1a0903454aaa91c2-06","url":"https://openai.com/index/introducing-the-agents-api/"},{"source_item_id":"dev-004","url":"https://claude.dev/blog/getting-the-most-out-of-opus-5-5/"},{"source_item_id":"20261007-tldr:general-014","url":"https://lucumr.pocoo.org/2026/10/6/codemode/"}]
+provenance: [{"source_item_id":"url_1fbd37ebeb0805e9","url":"https://openai.com/index/codex-maxxing-long-running-work/"},{"source_item_id":"url_d3b96db102288163","url":"https://leehanchung.github.io/blogs/2026/05/08/hidden-technical-debt-agent-harness/"},{"source_item_id":"url_2eece697b1d063df","url":"https://lucumr.pocoo.org/2026/6/23/the-coming-loop/"},{"source_item_id":"url_7e29fd14ca16f2a8","url":"https://www.latent.space/p/autoresearch-introspection"},{"source_item_id":"url_6becd8bc303db51e","url":"https://yegge.ai/essays/the-shape-of-things-to-come/"},{"source_item_id":"url_050f975f8d6191b8","url":"https://addyo.substack.com/p/software-factories-light-and-dark"},{"source_item_id":"1a042ecbb2412172-06","url":"https://scott-fryxell.github.io/blog/the-harness-is-the-thing/"},{"source_item_id":"1a0480e09f24878f-13","url":"https://habitat-thinking.github.io/ai-literacy-superpowers/plugins/ai-literacy-superpowers/explanation/harness-engineering/"},{"source_item_id":"1a0903454aaa91c2-06","url":"https://openai.com/index/introducing-the-agents-api/"},{"source_item_id":"dev-004","url":"https://claude.dev/blog/getting-the-most-out-of-opus-5-5/"},{"source_item_id":"20261007-tldr:general-014","url":"https://lucumr.pocoo.org/2026/10/6/codemode/"},{"source_item_id":"1a217dccefdca9ed:05","url":"https://benjamincongdon.me/blog/2026/11/25/Late-Mid-Game-Software-Engineering/"}]
 ---
 
 # Long-Running Agent Harnesses
@@ -244,6 +244,26 @@ by Ronacher. Separate code isolation from the permissions and effects of each
 called tool. Generated orchestration can batch mechanical work and return
 compact evidence, but does not itself provide durable execution, retries,
 permission checks, or recovery. No comparative benchmark was performed.
+
+## Improve the process as agent capabilities change
+
+Ben Congdon divides engineering work into agent coordination, high-stakes
+technical decisions, organizational work, automatable work still done by
+hand, and improvement of the engineering process itself. The commute
+discussion focused on the last category. Remove obsolete steps, prototype
+alternatives, push agents against unfamiliar tasks to learn where they
+break, and build small tools to reduce coordination. Protect time for this
+work and share discoveries with colleagues. Congdon has seen smaller,
+independently automated loops work well and describes a frontier that moves
+as agents improve and targets become easier to verify. [Late Mid-Game Software Engineering](https://benjamincongdon.me/blog/2026/11/25/Late-Mid-Game-Software-Engineering/)
+
+The discussion applied this to recurring architecture violations in
+agent-generated PRs. Add a focused check or specialist review that catches
+the violation early, test whether it catches representative failures,
+and use the evidence to decide how much manual review the task still
+needs.
+
+<!-- source-item-id: 1a217dccefdca9ed:05 -->
 
 ## Related
 

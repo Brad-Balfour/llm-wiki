@@ -7,10 +7,10 @@ aliases: ["Why Software Factories Fail","Human-in-the-loop software factories","
 tags: ["ai-agents","software-design","planning","code-review","context-management","documentation","workflow-automation","platform-engineering","governance","mcp"]
 wiki_slug: review-driven-software-factories
 created: 2026-07-25
-updated: 2026-11-24
+updated: 2026-12-02
 confidence: medium
 # prettier-ignore
-provenance: [{"source_item_id":"20261027-tldr:general-014","url":"https://kiro.dev/blog/software-factory-stability/"},{"source_item_id":"url_kiro_factory_20260918","url":"https://kiro.dev/blog/software-factory-1000-prs/"},{"source_item_id":"20261023-tldr-dev:dev-006","url":"https://lethain.com/small-changes/"},{"source_item_id":"20261019-tldr-dev:dev-005","url":"https://jovidecroock.com/blog/gittifacts/"},{"source_item_id":"dev-20260724-01","url":"https://github.com/humanlayer/advanced-context-engineering-for-coding-agents/blob/main/wsff.md"},{"source_item_id":"19fd6c96b2d39a67-11","url":"https://github.blog/ai-and-ml/github-copilot/automating-cross-repo-documentation-with-github-agentic-workflows/?utm_source=tldrdev"},{"source_item_id":"19ffad638bac0403-02","url":"https://blog.cloudflare.com/astro-issue-triage/?utm_source=tldrdev"},{"source_item_id":"19ffffe9eeaeab99-06","url":"https://github.com/vercel-labs/eve-software-factory-template?utm_source=tldrnewsletter"},{"source_item_id":"19ffb53bd896ad92-11","url":"https://x.com/AlanaDLevin/status/2087526319999303784"},{"source_item_id":"1a01a57197aa438b-18","url":"https://techcrunch.com/2026/08/18/warps-new-system-is-an-out-of-the-box-software-factory-for-ai-development/?utm_source=tldrai"},{"source_item_id":"url_adf03cc09f382e8e","url":"https://www.warp.dev/factories/request-access"},{"source_item_id":"url_79e1f7b5ba46a169","url":"https://docs.warp.dev/factories/"},{"source_item_id":"url_80300d7978de226c","url":"https://docs.warp.dev/factories/infrastructure-and-security/"},{"source_item_id":"url_853c86ea5e82c5b4","url":"https://www.linkedin.com/blog/engineering/ai/qa-agent-reimagining-software-quality-with-ai-driven-autonomous-testing"},{"source_item_id":"url_f7ffc84157ac5d1c","url":"https://newsletter.posthog.com/p/code-review-tips"},{"source_item_id":"1a038ac5916976e5-05","url":"https://newsletter.port.io/p/how-uber-built-a-software-factory?utm_source=tldrnewsletter"},{"source_item_id":"1a03919a99717a24-09","url":"https://about.gitlab.com/blog/when-code-is-abundant/?utm_source=tldrai"},{"source_item_id":"url_74ac61e244043f10","url":"https://claude.com/blog/the-ai-native-sdlc-playbook"},{"source_item_id":"1a0a4ca47348bc23-04","url":"https://refactoringenglish.com/excerpts/write-an-effective-design-doc/"},{"source_item_id":"20261006-tldr-ai:ai-006","url":"https://www.theaithinker.com/p/how-to-build-an-ai-native-software"},{"source_item_id":"20261012-tldr-dev:dev-003","url":"https://www.cockroachlabs.com/blog/experiment-running-hospital-code/"},{"source_item_id":"url_293d0f9661696880","url":"https://openai.com/index/harness-engineering/"},{"source_item_id":"20261015-tldr-dev:dev-004","url":"https://mattrothenberg.com/notes/pure-ui-agentic-era/"},{"source_item_id":"20261119-tldr-dev:dev-011","url":"https://factory.mastra.ai/"}]
+provenance: [{"source_item_id":"20261027-tldr:general-014","url":"https://kiro.dev/blog/software-factory-stability/"},{"source_item_id":"url_kiro_factory_20260918","url":"https://kiro.dev/blog/software-factory-1000-prs/"},{"source_item_id":"20261023-tldr-dev:dev-006","url":"https://lethain.com/small-changes/"},{"source_item_id":"20261019-tldr-dev:dev-005","url":"https://jovidecroock.com/blog/gittifacts/"},{"source_item_id":"dev-20260724-01","url":"https://github.com/humanlayer/advanced-context-engineering-for-coding-agents/blob/main/wsff.md"},{"source_item_id":"19fd6c96b2d39a67-11","url":"https://github.blog/ai-and-ml/github-copilot/automating-cross-repo-documentation-with-github-agentic-workflows/?utm_source=tldrdev"},{"source_item_id":"19ffad638bac0403-02","url":"https://blog.cloudflare.com/astro-issue-triage/?utm_source=tldrdev"},{"source_item_id":"19ffffe9eeaeab99-06","url":"https://github.com/vercel-labs/eve-software-factory-template?utm_source=tldrnewsletter"},{"source_item_id":"19ffb53bd896ad92-11","url":"https://x.com/AlanaDLevin/status/2087526319999303784"},{"source_item_id":"1a01a57197aa438b-18","url":"https://techcrunch.com/2026/08/18/warps-new-system-is-an-out-of-the-box-software-factory-for-ai-development/?utm_source=tldrai"},{"source_item_id":"url_adf03cc09f382e8e","url":"https://www.warp.dev/factories/request-access"},{"source_item_id":"url_79e1f7b5ba46a169","url":"https://docs.warp.dev/factories/"},{"source_item_id":"url_80300d7978de226c","url":"https://docs.warp.dev/factories/infrastructure-and-security/"},{"source_item_id":"url_853c86ea5e82c5b4","url":"https://www.linkedin.com/blog/engineering/ai/qa-agent-reimagining-software-quality-with-ai-driven-autonomous-testing"},{"source_item_id":"url_f7ffc84157ac5d1c","url":"https://newsletter.posthog.com/p/code-review-tips"},{"source_item_id":"1a038ac5916976e5-05","url":"https://newsletter.port.io/p/how-uber-built-a-software-factory?utm_source=tldrnewsletter"},{"source_item_id":"1a03919a99717a24-09","url":"https://about.gitlab.com/blog/when-code-is-abundant/?utm_source=tldrai"},{"source_item_id":"url_74ac61e244043f10","url":"https://claude.com/blog/the-ai-native-sdlc-playbook"},{"source_item_id":"1a0a4ca47348bc23-04","url":"https://refactoringenglish.com/excerpts/write-an-effective-design-doc/"},{"source_item_id":"20261006-tldr-ai:ai-006","url":"https://www.theaithinker.com/p/how-to-build-an-ai-native-software"},{"source_item_id":"20261012-tldr-dev:dev-003","url":"https://www.cockroachlabs.com/blog/experiment-running-hospital-code/"},{"source_item_id":"url_293d0f9661696880","url":"https://openai.com/index/harness-engineering/"},{"source_item_id":"20261015-tldr-dev:dev-004","url":"https://mattrothenberg.com/notes/pure-ui-agentic-era/"},{"source_item_id":"20261119-tldr-dev:dev-011","url":"https://factory.mastra.ai/"},{"source_item_id":"1a217cbc3637708f:15","url":"https://zarar.dev/software-factory/"},{"source_item_id":"1a20d80b9b345c0a:003","url":"https://lethain.com/small-changes/"}]
 ---
 
 # Review-Driven Software Factories
@@ -43,6 +43,39 @@ Eligibility is enforced by a CI check, with a label used for discovery rather th
 At publication around ten percent of changes qualified and the author said it was too early for meaningful results. The user asked how review capacity can keep pace with AI-assisted output and emphasized understanding the actual rules. The reusable idea is to define a narrow, measurable exception and improve verification as it expands; these particular cutoffs are not validated universal safety thresholds.
 
 <!-- source-item-id: 20261023-tldr-dev:dev-006 -->
+
+## Model delivery costs through the review queue
+
+Zarar Siddiqi's simulator estimates median cost per shipped feature over
+nine simulated six-month runs by default. Its starting scenario has three
+people, eight coding agents and three new feature requests per day.
+Agents and CI keep working overnight while completed changes wait for
+human review. The commute discussion picked out that queue as the likely
+bottleneck to watch when adding agent capacity. [What does your software factory cost?](https://zarar.dev/software-factory/)
+
+Compare shipped throughput, review backlog and cost per shipped feature
+when varying agent capacity, review effort, defect detection and conflicts.
+More concurrent work can add waiting, merge conflicts and rework even as
+individual runs get cheaper. The simulator draws some defaults from industry
+examples and estimates many others. It omits infrastructure and assigns
+bugs equal severity. Its partial human review samples randomly. The
+discussion proposed choosing review by risk in practice, especially for
+financial changes, and using the simulator to explore trade-offs.
+
+<!-- source-item-id: 1a217cbc3637708f:15 -->
+
+## What the Imprint review experiment adds
+
+Imprint reported 42% fewer incidents and 78% fewer critical incidents
+half over half alongside higher PR throughput and longer median review
+times. The expedited path was newly introduced. Larson groups PRs for
+teaching and recurring verification gaps, and treats escaped defects as
+inputs to improve CI and the harness. Its centrally run fleet can assess
+how many independent reviewers a change requires. The commute discussion
+asked which review responsibilities need human judgment and which checks
+can handle consistently. [Speeding up code review with small-change](https://lethain.com/small-changes/)
+
+<!-- source-item-id: 1a20d80b9b345c0a:003 -->
 
 ## Key Ideas
 

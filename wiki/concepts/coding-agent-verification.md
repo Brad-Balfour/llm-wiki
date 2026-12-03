@@ -5,10 +5,10 @@ aliases: []
 tags: ['ai-agents', 'developer-tools']
 wiki_slug: coding-agent-verification
 created: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-02
 confidence: medium
 # prettier-ignore
-provenance: [{"source_item_id":"20261117-tldr-ai:ai-014","url":"https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/"}]
+provenance: [{"source_item_id":"20261117-tldr-ai:ai-014","url":"https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/"},{"source_item_id":"1a22c6dc1c4140fe-item-006","url":"https://jonathannen.com/cold-cases/"}]
 ---
 
 # Coding Agent Verification
@@ -80,6 +80,28 @@ cause cannot be found. The commute called out the coverage cost of deleting
 a check. Keeping the suite and instructions small works best when each
 retained check has a clear purpose and known evidence. The human owner's job
 is to define the acceptance criteria and assess the resulting evidence.
+
+## Cold reads check the PR description against the diff
+
+Jon Williams gives an agent a clean context with the diff and codebase and
+asks it to describe the change. A separate judge compares that account with
+the PR description, diff and history. An A is one condition for auto-merge.
+In 1,894 PRs, 15% had a discrepancy relevant to a reviewer. Williams counted
+242 omissions, 97 contradictions and 21 claims unsupported by the diff.
+C-or-worse grades rose from 2.4% for changes of ten lines or fewer to 39.5%
+above 1,000 lines. Longer descriptions did not score better. [How effective are Cold Reads for Agentic Review?](https://jonathannen.com/cold-cases/)
+
+The raw share graded C or worse fell from 33% in September to 8% in
+November, as median diff size fell from 106 to 37 changed lines. Holding
+size mix constant, Williams reported 28% in September and 10% in November.
+The commute discussion proposed using the grade alongside correctness
+tests and conventional review. A blocked PR gives the team a chance to
+inspect the discrepancy, such as a stale description, unreported side effect
+or UI-only guard, and fix how the change was produced. The original page
+was available during intake and confirmed the figures discussed from a
+reproduction.
+
+<!-- source-item-id: 1a22c6dc1c4140fe-item-006 -->
 
 ## Related
 
