@@ -7,10 +7,10 @@ aliases: ["Institutional intelligence agent","Expert knowledge compiler","Struct
 tags: ["ai-agents","knowledge-management","agent-memory","evaluation","governance","institutional-knowledge"]
 wiki_slug: organizational-second-brain
 created: 2026-09-03
-updated: 2026-09-03
+updated: 2026-12-06
 confidence: medium
 # prettier-ignore
-provenance: [{"source_item_id":"1a0677c0ff3e1cd3-08","url":"https://engineering.fb.com/2026/09/02/ml-applications/organizational-second-brain-ai-learns-from-experts/?utm_source=tldrai"}]
+provenance: [{"source_item_id":"1a0677c0ff3e1cd3-08","url":"https://engineering.fb.com/2026/09/02/ml-applications/organizational-second-brain-ai-learns-from-experts/?utm_source=tldrai"},{"source_item_id":"1a22cf535b603b68-item-006","url":"https://github.com/NVIDIA/auto-ontology"},{"source_item_id":"1a2373a6ff8552af:011","url":"https://aws.amazon.com/about-aws/whats-new/2026/12/aws-context-is-now-generally-available/"}]
 ---
 
 # Organizational Second Brain
@@ -82,6 +82,24 @@ Engineering, 2026-09-02. The authors describe a compliance-domain system using
 structured files, composable recipes, checkpoints, escalation, targeted replay,
 regression testing, independent review, and human approval. Reported efficiency
 and quality outcomes are Meta's measurements from that implementation.
+
+## Business context from enterprise metadata
+
+The TLDR description of NVIDIA's Auto Ontology says it reconciles business
+definitions across systems and exposes the resulting context over MCP, CLI and
+API. A concept can carry its definition, location, relationships, calculation
+and provenance so an agent can ground a question such as which measure of revenue
+to use. The newsletter reports text-to-SQL results on BIRD-Interact and BEAVER.
+[Auto Ontology](https://github.com/NVIDIA/auto-ontology)
+
+The AWS announcement describes Context as a shared business context service
+for agents. Both saves point to the value of resolving business vocabulary at
+the source of the context, where it can be reused across agents.
+[AWS Context availability announcement](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-context-is-now-generally-available/)
+
+<!-- source-item-id: 1a22cf535b603b68-item-006 -->
+
+<!-- source-item-id: 1a2373a6ff8552af:011 -->
 
 ## Related
 

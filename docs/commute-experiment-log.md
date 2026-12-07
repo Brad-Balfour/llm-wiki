@@ -4858,3 +4858,22 @@ Dev. They also record source and attribution claims that lacked supporting
 retrieval evidence in the conversation. One December 1 Fintech session
 could not recover its earlier Voice transcript after repeated export
 attempts. The exact earlier article and any actions remain unknown.
+
+## December 3–6 commute intake
+
+The Library yielded 17 exports for 16 sessions and 15 queue/reference pairs.
+One pair had Library-added suffixes. The playback checksum matched its
+reference, so a private copy using the canonical filenames recovered two
+explicit saves. A second upload of one export was byte-identical. After
+reconciliation, the intake had eight wiki saves and no unresolved item matches.
+
+The accepted exports recorded 89 quality incidents and three general captures.
+Reported problems included altered, repeated and truncated playback, a
+switch from Dev to General without a visible request, and acknowledgments
+without playback. On source questions, the exports show unsupported
+attribution and interpretations, and one case where the user had to
+supply the article text after a failed retrieval. The user asked Voice to
+answer the specific question without adding its own opinions and to
+distinguish author claims from its recommendations. A separate discussion
+raised the ongoing cost of maintaining software even when it is cheaper to
+build. No explicit classifier correction was recorded.

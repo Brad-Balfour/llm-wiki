@@ -7,10 +7,10 @@ aliases: ["Software Engineering in the Age of AI","Big tech engineers need big e
 tags: ["ai-engineering","engineering-judgment","software-careers","team-design","apprenticeship","ai-adoption","human-understanding"]
 wiki_slug: ai-mediated-engineering-judgment
 created: 2026-08-24
-updated: 2026-08-24
+updated: 2026-12-06
 confidence: medium
 # prettier-ignore
-provenance: [{"source_item_id":"url_e6b76b88aedeaa86","url":"https://adiamond.me/2026/06/software-engineering-in-the-age-of-ai/"},{"source_item_id":"url_0d393d4839306ad0","url":"https://www.seangoedecke.com/big-tech-needs-big-egos/"},{"source_item_id":"url_ecdad8a1de21901c","url":"https://miguelcarranza.es/small-teams"},{"source_item_id":"url_33b2ec2de2758e74","url":"https://seldo.com/posts/ai-has-torched-the-market-for-junior-programmers/"},{"source_item_id":"url_3d0165cb9e1af6ed","url":"https://www.manager.dev/newsletter/the-software-engineering-war"},{"source_item_id":"url_2c374260b2fa2046","url":"https://danielmiessler.com/blog/ai-native-divide"}]
+provenance: [{"source_item_id":"url_e6b76b88aedeaa86","url":"https://adiamond.me/2026/06/software-engineering-in-the-age-of-ai/"},{"source_item_id":"url_0d393d4839306ad0","url":"https://www.seangoedecke.com/big-tech-needs-big-egos/"},{"source_item_id":"url_ecdad8a1de21901c","url":"https://miguelcarranza.es/small-teams"},{"source_item_id":"url_33b2ec2de2758e74","url":"https://seldo.com/posts/ai-has-torched-the-market-for-junior-programmers/"},{"source_item_id":"url_3d0165cb9e1af6ed","url":"https://www.manager.dev/newsletter/the-software-engineering-war"},{"source_item_id":"url_2c374260b2fa2046","url":"https://danielmiessler.com/blog/ai-native-divide"},{"source_item_id":"1a2373a6ff8552af:015","url":"https://www.seangoedecke.com/you-have-to-be-disagreeable-to-use-ai-well/"}]
 ---
 
 # AI-Mediated Engineering Judgment
@@ -92,6 +92,24 @@ Anton Zaides, 2026-07-07. Uses the builder-versus-keeper frame to argue against 
 <!-- source-item-id: url_2c374260b2fa2046 -->
 
 Daniel Miessler, 2026-06-25. A directional adoption thesis whose binary framing is useful as provocation, not established empirical fact.
+
+### [You have to be disagreeable to use AI well](https://www.seangoedecke.com/you-have-to-be-disagreeable-to-use-ai-well/)
+
+Sean Goedecke argues for delegating substantial work while keeping the authority
+to reject a model's suggestions. A model can produce more plausible improvements
+than a reviewer can evaluate. Repeatedly asking it to improve an acceptable diff
+can leave the team with an unmergeable one. His example of Graham Priest asking
+basic questions in philosophy seminars illustrates the confidence to challenge an
+apparently authoritative answer.
+
+Goedecke uses model review on his writing to catch errors and references, and
+sometimes revises a major argument. He also describes rejecting requests to
+reorganize a piece around an incidental footnote. The commute discussion asked
+what was unusual and applicable to a senior engineer. Goedecke's answer is an
+engineering judgment about which suggestions advance the work, grounded in the
+human author's accountability to colleagues and users.
+
+<!-- source-item-id: 1a2373a6ff8552af:015 -->
 
 ## Related
 
