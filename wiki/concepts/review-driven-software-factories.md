@@ -7,10 +7,10 @@ aliases: ["Why Software Factories Fail","Human-in-the-loop software factories","
 tags: ["ai-agents","software-design","planning","code-review","context-management","documentation","workflow-automation","platform-engineering","governance","mcp"]
 wiki_slug: review-driven-software-factories
 created: 2026-07-25
-updated: 2026-12-02
+updated: 2026-12-06
 confidence: medium
 # prettier-ignore
-provenance: [{"source_item_id":"20261027-tldr:general-014","url":"https://kiro.dev/blog/software-factory-stability/"},{"source_item_id":"url_kiro_factory_20260918","url":"https://kiro.dev/blog/software-factory-1000-prs/"},{"source_item_id":"20261023-tldr-dev:dev-006","url":"https://lethain.com/small-changes/"},{"source_item_id":"20261019-tldr-dev:dev-005","url":"https://jovidecroock.com/blog/gittifacts/"},{"source_item_id":"dev-20260724-01","url":"https://github.com/humanlayer/advanced-context-engineering-for-coding-agents/blob/main/wsff.md"},{"source_item_id":"19fd6c96b2d39a67-11","url":"https://github.blog/ai-and-ml/github-copilot/automating-cross-repo-documentation-with-github-agentic-workflows/?utm_source=tldrdev"},{"source_item_id":"19ffad638bac0403-02","url":"https://blog.cloudflare.com/astro-issue-triage/?utm_source=tldrdev"},{"source_item_id":"19ffffe9eeaeab99-06","url":"https://github.com/vercel-labs/eve-software-factory-template?utm_source=tldrnewsletter"},{"source_item_id":"19ffb53bd896ad92-11","url":"https://x.com/AlanaDLevin/status/2087526319999303784"},{"source_item_id":"1a01a57197aa438b-18","url":"https://techcrunch.com/2026/08/18/warps-new-system-is-an-out-of-the-box-software-factory-for-ai-development/?utm_source=tldrai"},{"source_item_id":"url_adf03cc09f382e8e","url":"https://www.warp.dev/factories/request-access"},{"source_item_id":"url_79e1f7b5ba46a169","url":"https://docs.warp.dev/factories/"},{"source_item_id":"url_80300d7978de226c","url":"https://docs.warp.dev/factories/infrastructure-and-security/"},{"source_item_id":"url_853c86ea5e82c5b4","url":"https://www.linkedin.com/blog/engineering/ai/qa-agent-reimagining-software-quality-with-ai-driven-autonomous-testing"},{"source_item_id":"url_f7ffc84157ac5d1c","url":"https://newsletter.posthog.com/p/code-review-tips"},{"source_item_id":"1a038ac5916976e5-05","url":"https://newsletter.port.io/p/how-uber-built-a-software-factory?utm_source=tldrnewsletter"},{"source_item_id":"1a03919a99717a24-09","url":"https://about.gitlab.com/blog/when-code-is-abundant/?utm_source=tldrai"},{"source_item_id":"url_74ac61e244043f10","url":"https://claude.com/blog/the-ai-native-sdlc-playbook"},{"source_item_id":"1a0a4ca47348bc23-04","url":"https://refactoringenglish.com/excerpts/write-an-effective-design-doc/"},{"source_item_id":"20261006-tldr-ai:ai-006","url":"https://www.theaithinker.com/p/how-to-build-an-ai-native-software"},{"source_item_id":"20261012-tldr-dev:dev-003","url":"https://www.cockroachlabs.com/blog/experiment-running-hospital-code/"},{"source_item_id":"url_293d0f9661696880","url":"https://openai.com/index/harness-engineering/"},{"source_item_id":"20261015-tldr-dev:dev-004","url":"https://mattrothenberg.com/notes/pure-ui-agentic-era/"},{"source_item_id":"20261119-tldr-dev:dev-011","url":"https://factory.mastra.ai/"},{"source_item_id":"1a217cbc3637708f:15","url":"https://zarar.dev/software-factory/"},{"source_item_id":"1a20d80b9b345c0a:003","url":"https://lethain.com/small-changes/"}]
+provenance: [{"source_item_id":"20261027-tldr:general-014","url":"https://kiro.dev/blog/software-factory-stability/"},{"source_item_id":"url_kiro_factory_20260918","url":"https://kiro.dev/blog/software-factory-1000-prs/"},{"source_item_id":"20261023-tldr-dev:dev-006","url":"https://lethain.com/small-changes/"},{"source_item_id":"20261019-tldr-dev:dev-005","url":"https://jovidecroock.com/blog/gittifacts/"},{"source_item_id":"dev-20260724-01","url":"https://github.com/humanlayer/advanced-context-engineering-for-coding-agents/blob/main/wsff.md"},{"source_item_id":"19fd6c96b2d39a67-11","url":"https://github.blog/ai-and-ml/github-copilot/automating-cross-repo-documentation-with-github-agentic-workflows/?utm_source=tldrdev"},{"source_item_id":"19ffad638bac0403-02","url":"https://blog.cloudflare.com/astro-issue-triage/?utm_source=tldrdev"},{"source_item_id":"19ffffe9eeaeab99-06","url":"https://github.com/vercel-labs/eve-software-factory-template?utm_source=tldrnewsletter"},{"source_item_id":"19ffb53bd896ad92-11","url":"https://x.com/AlanaDLevin/status/2087526319999303784"},{"source_item_id":"1a01a57197aa438b-18","url":"https://techcrunch.com/2026/08/18/warps-new-system-is-an-out-of-the-box-software-factory-for-ai-development/?utm_source=tldrai"},{"source_item_id":"url_adf03cc09f382e8e","url":"https://www.warp.dev/factories/request-access"},{"source_item_id":"url_79e1f7b5ba46a169","url":"https://docs.warp.dev/factories/"},{"source_item_id":"url_80300d7978de226c","url":"https://docs.warp.dev/factories/infrastructure-and-security/"},{"source_item_id":"url_853c86ea5e82c5b4","url":"https://www.linkedin.com/blog/engineering/ai/qa-agent-reimagining-software-quality-with-ai-driven-autonomous-testing"},{"source_item_id":"url_f7ffc84157ac5d1c","url":"https://newsletter.posthog.com/p/code-review-tips"},{"source_item_id":"1a038ac5916976e5-05","url":"https://newsletter.port.io/p/how-uber-built-a-software-factory?utm_source=tldrnewsletter"},{"source_item_id":"1a03919a99717a24-09","url":"https://about.gitlab.com/blog/when-code-is-abundant/?utm_source=tldrai"},{"source_item_id":"url_74ac61e244043f10","url":"https://claude.com/blog/the-ai-native-sdlc-playbook"},{"source_item_id":"1a0a4ca47348bc23-04","url":"https://refactoringenglish.com/excerpts/write-an-effective-design-doc/"},{"source_item_id":"20261006-tldr-ai:ai-006","url":"https://www.theaithinker.com/p/how-to-build-an-ai-native-software"},{"source_item_id":"20261012-tldr-dev:dev-003","url":"https://www.cockroachlabs.com/blog/experiment-running-hospital-code/"},{"source_item_id":"url_293d0f9661696880","url":"https://openai.com/index/harness-engineering/"},{"source_item_id":"20261015-tldr-dev:dev-004","url":"https://mattrothenberg.com/notes/pure-ui-agentic-era/"},{"source_item_id":"20261119-tldr-dev:dev-011","url":"https://factory.mastra.ai/"},{"source_item_id":"1a217cbc3637708f:15","url":"https://zarar.dev/software-factory/"},{"source_item_id":"1a20d80b9b345c0a:003","url":"https://lethain.com/small-changes/"},{"source_item_id":"1a2318bcddbe96e3:003","url":"https://boristane.com/blog/self-improving-software-is-inevitable/"},{"source_item_id":"1a23205c7d9b6544:004","url":"https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/"},{"source_item_id":"1a236af324d5e7b2:005","url":"https://githubnext.com/projects/projections/"}]
 ---
 
 # Review-Driven Software Factories
@@ -671,6 +671,46 @@ claim. This is an application proposed in the commute, not measured evidence
 that a particular factory design improves productivity.
 
 <!-- source-item-id: 20261015-tldr-dev:dev-004 -->
+
+## Use production signals to choose what to improve
+
+Boris Tane proposes extending the [software factory's verification loop](coding-agent-verification.md)
+into production. To detect problems outside predefined alerts, agents would correlate traces, product analytics, session
+replays and support tickets, propose a change, and look at subsequent production
+evidence to see whether it worked. Tane likens the feedback to backpropagation.
+Humans would still set the objectives and resolve conflicts such as checkout
+speed versus fraud prevention. The commute discussion asked how the proposal
+differs from automated bug fixing and how teams would control unintended effects.
+The essay proposes the architecture without reporting results from a full
+implementation. [Self-improving software is inevitable](https://boristane.com/blog/self-improving-software-is-inevitable/)
+
+## Combine independent reviewers before showing findings
+
+Alejandro Carderera de Diego and Timothée Defoin describe Copilot running
+independent reviewers on the same changes. GitHub chooses complementary models
+to increase coverage and merges overlapping findings into one review. Voting is
+cheaper but can suppress a real issue flagged by one reviewer. An aggregation
+agent can examine disagreements and remove false positives at higher cost and
+latency. This answers the commute question about specialization: the design
+described here uses independent reviewers with complementary blind spots.
+[Inside GitHub Copilot code review](https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/)
+
+## Review changes to system structure
+
+GitHub Next's Projections, an open-source research prototype credited to Alex
+Gorischek, extracts a structured view such as an API, schema or infrastructure
+plan, then compares two repository states in an interactive visualization. The
+commute discussion asked how it works and whether it can be used locally with a
+private repository. The project can run locally and the extractor runs on
+compute the team controls. Teams should check how they configure sharing when
+choosing where to publish the resulting view.
+[Projections project and local setup](https://githubnext.com/projects/projections/)
+
+<!-- source-item-id: 1a2318bcddbe96e3:003 -->
+
+<!-- source-item-id: 1a23205c7d9b6544:004 -->
+
+<!-- source-item-id: 1a236af324d5e7b2:005 -->
 
 ## Related
 

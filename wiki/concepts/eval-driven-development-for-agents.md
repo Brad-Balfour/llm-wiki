@@ -5,10 +5,10 @@ aliases: []
 tags: ['ai-agents', 'developer-tools']
 wiki_slug: eval-driven-development-for-agents
 created: 2026-11-19
-updated: 2026-11-19
+updated: 2026-12-06
 confidence: medium
 # prettier-ignore
-provenance: [{"source_item_id":"20261112-tldr-dev:dev-002","url":"https://www.langchain.com/blog/what-is-eval-driven-development"}]
+provenance: [{"source_item_id":"20261112-tldr-dev:dev-002","url":"https://www.langchain.com/blog/what-is-eval-driven-development"},{"source_item_id":"1a2318bcddbe96e3:002","url":"https://airbnb.tech/ai-ml/from-weeks-to-a-day-how-we-made-llm-evaluation-fast-enough-to-iterate-on/"}]
 ---
 
 # Eval-Driven Development for Agents
@@ -23,6 +23,18 @@ A passing case can hide a regression elsewhere. Run evaluations in CI to
 catch regressions and collect production failures as new examples. The
 commute discussion verified Santhanam's byline and LangChain as publisher
 before requesting the save.
+
+## Reuse the evaluation baseline between iterations
+
+Airbnb reports cutting evaluation iteration from weeks to about a day. The TLDR
+summary describes caching generated references and judge scores so engineering
+changes can be compared against a stable baseline. The team uses small LoRA
+adapters for targeted changes and still runs representative inputs through the
+full pipeline to catch interactions between components. The two levels of
+checking let the team iterate locally while retaining evidence about system
+behavior. [Airbnb Engineering's evaluation write-up](https://airbnb.tech/ai-ml/from-weeks-to-a-day-how-we-made-llm-evaluation-fast-enough-to-iterate-on/)
+
+<!-- source-item-id: 1a2318bcddbe96e3:002 -->
 
 ## Sources and related entries
 
