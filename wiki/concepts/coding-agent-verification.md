@@ -5,10 +5,10 @@ aliases: []
 tags: ['ai-agents', 'developer-tools']
 wiki_slug: coding-agent-verification
 created: 2026-11-23
-updated: 2026-12-02
+updated: 2026-12-08
 confidence: medium
 # prettier-ignore
-provenance: [{"source_item_id":"20261117-tldr-ai:ai-014","url":"https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/"},{"source_item_id":"1a22c6dc1c4140fe-item-006","url":"https://jonathannen.com/cold-cases/"}]
+provenance: [{"source_item_id":"20261117-tldr-ai:ai-014","url":"https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/"},{"source_item_id":"1a22c6dc1c4140fe-item-006","url":"https://jonathannen.com/cold-cases/"},{"source_item_id":"1a255970d15c5e8e-12","url":"https://github.com/antithesishq/bombadil"}]
 ---
 
 # Coding Agent Verification
@@ -36,6 +36,28 @@ finds meaningful defects.
   serve as the oracle for a migration. Normalize irrelevant output
   differences and explicitly record intended changes. A matching result
   shows preservation of behavior for the tested inputs.
+
+## Property-based browser testing with Bombadil
+
+[Antithesis's Bombadil](https://github.com/antithesishq/bombadil) explores a
+running interface and checks properties as it goes. Here a property is a
+condition that should hold across many interaction sequences. A scripted
+end-to-end test typically fixes the sequence and expected outcome in advance.
+Generated sequences explore combinations of actions and timing that the
+author of a script may never think to include.
+
+The December 8 discussion used an example of switching the selected account,
+navigating back and submitting while an earlier request is still pending.
+The account shown when the user submits should agree with the account the
+application acts on. A browser test can exercise the interaction among
+navigation history, frontend state, delayed responses and backend behavior.
+Unit and integration property tests can cover narrower rules with more
+control over inputs. Keep scripted end-to-end tests for essential flows and
+use generated sequences to explore what happens between those known paths.
+A coding agent can help write the properties once the owner states what the
+application must guarantee.
+
+<!-- source-item-id: 1a255970d15c5e8e-12 -->
 
 ## Review and commit evidence
 

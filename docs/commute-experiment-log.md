@@ -4891,3 +4891,24 @@ examples used in the wiki.
 Brad also asked for a plain-language summary of a separate article and for
 baseline spending and absolute savings before judging whether a cost
 optimization mattered. The export recorded a skip for that item.
+
+## December 8 commute intake
+
+The intake accepted six sessions including a late December 7 TLDR Dev export.
+It recorded two wiki saves, seven general captures and 31 quality incidents.
+The importer resolved every capture that required an item match. No explicit
+classifier correction was recorded.
+
+Voice sometimes stopped before the sweep ended, repeated content, or changed
+prepared wording. The late Dev session stopped after the first headline on
+two attempts and substituted an unrelated summary for the UI design article.
+The next morning's AI sweep stopped after item 6 of 11 and resumed after
+Brad asked for the remaining headlines. One export recorded an audio network
+error during item playback. Those observations leave the cause of other
+interruptions open.
+
+For several author questions, Voice stopped at the reference lookup failure.
+One General answer supplied two conflicting author names. The discussion
+requests asked Voice to read original sources, explain the actual novelty
+or practical takeaway, and clarify distinctions that the newsletter
+descriptions left open.
