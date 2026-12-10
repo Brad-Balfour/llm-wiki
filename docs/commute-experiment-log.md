@@ -4912,3 +4912,20 @@ One General answer supplied two conflicting author names. The discussion
 requests asked Voice to read original sources, explain the actual novelty
 or practical takeaway, and clarify distinctions that the newsletter
 descriptions left open.
+
+## December 9 commute intake
+
+The intake accepted three evening sessions and resolved all three wiki saves.
+The exports recorded one general capture requesting the full review discussion
+and all questions in the handoff, and 14 quality incidents. No classifier
+correction was recorded.
+
+In General, Voice acknowledged a navigation request without playing the next
+item. It sometimes stopped at stored lookup failures or inferred an answer
+from the newsletter when asked to read the original. One answer omitted the
+publication name, and consecutive responses sometimes repeated material.
+
+In Dev, the export reports unrelated titles during next-item navigation at
+items 10, 12 and 13. The item 13 mismatch was checked against the queue. In AI,
+Voice read a headline-only item in depth, omitted prepared context, generated
+summaries in place of prepared playback and repeated one item's playback.
