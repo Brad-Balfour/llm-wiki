@@ -5,10 +5,10 @@ aliases: []
 tags: ['ai-agents', 'developer-tools']
 wiki_slug: coding-agent-verification
 created: 2026-11-23
-updated: 2026-12-08
+updated: 2026-12-09
 confidence: medium
 # prettier-ignore
-provenance: [{"source_item_id":"20261117-tldr-ai:ai-014","url":"https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/"},{"source_item_id":"1a22c6dc1c4140fe-item-006","url":"https://jonathannen.com/cold-cases/"},{"source_item_id":"1a255970d15c5e8e-12","url":"https://github.com/antithesishq/bombadil"}]
+provenance: [{"source_item_id":"20261117-tldr-ai:ai-014","url":"https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/"},{"source_item_id":"1a22c6dc1c4140fe-item-006","url":"https://jonathannen.com/cold-cases/"},{"source_item_id":"1a255970d15c5e8e-12","url":"https://github.com/antithesishq/bombadil"},{"source_item_id":"1a25ac153762682b:003","url":"https://claude.dev/blog/our-prs-doubled-every-45-days/"},{"source_item_id":"1a25ac153762682b:012","url":"https://swizec.com/blog/if-you-liked-it-you-shoulda-put-a-linter-on-it"}]
 ---
 
 # Coding Agent Verification
@@ -130,3 +130,51 @@ reproduction.
 - {% include wiki-related-link.md slug="agent-memory-and-verification" %}
 
 <!-- source-item-id: 20261117-tldr-ai:ai-014 -->
+
+## Decide which changes need human review
+
+Mohamed Hegazy's December 8 Claude.dev Engineering article describes a review
+policy that combines automated checks and risk classification. Anthropic used
+incidents, public issues, reverts, follow-up fixes and failed canary promotions
+to evaluate the checks. It held back some historical changes for evaluation.
+Lower-risk changes could land with the author as the only human or without a
+human reviewer where policy allowed. Sensitive paths kept human involvement.
+A shared policy set defaults, with teams able to override classifications for
+their product or folder. PR Steward handled conflicts and test failures while
+approval and merge remained separate decisions.
+
+The commute asked about authorship and publication, then walked through the
+article's sections, paragraphs, figures and table. One important example was
+Claude Code CLI startup. A crash before auto-update can leave users unable
+to recover through the normal update path. Reducing the code loaded at
+startup narrowed the surface that needed strict review. After merge, daily
+reliability and incident data fed into classifier evaluations and revisions.
+[Hegazy's original article and figures](https://claude.dev/blog/our-prs-doubled-every-45-days/).
+
+The article reports that reverts fell from 4.9 to 1.6 per thousand changes from
+June to October, excluding fix-forwards, while merges grew more than sevenfold.
+For the web app, median approval wait went from 5 to 2 hours, merge to
+production from 11 to 4, and first push to production from 21 to 8. The
+discussion called out that review, deployment and reliability work happened
+in parallel. The improvements cannot be attributed to approval changes alone.
+
+<!-- source-item-id: 1a25ac153762682b:003 -->
+
+## Turn recurring review comments into linters
+
+Swizec Teller's December 8 blog post describes converting team-specific review
+rules into automated checks that developers and agents can run before pushing.
+He reports about 107 custom linters, a drop in low-risk PR merge time from
+20 hours to 57 minutes, and an increase from about 5 to 13 merged PRs per
+person per week alongside other workflow changes.
+[Swizec Teller's original article](https://swizec.com/blog/if-you-liked-it-you-shoulda-put-a-linter-on-it).
+
+The commute asked what was new about the approach and which stack it applied
+to. It discussed Python, Flask, SQLAlchemy, React and TypeScript, and rules
+for service boundaries, React effects, type assertions, structured logging
+and design tokens. The observation was that agents lower the cost of writing
+checks for a team's own conventions. A linter can resolve a recurring review
+question while an approval policy determines when the remaining decisions
+need a person.
+
+<!-- source-item-id: 1a25ac153762682b:012 -->
