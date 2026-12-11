@@ -4929,3 +4929,19 @@ In Dev, the export reports unrelated titles during next-item navigation at
 items 10, 12 and 13. The item 13 mismatch was checked against the queue. In AI,
 Voice read a headline-only item in depth, omitted prepared context, generated
 summaries in place of prepared playback and repeated one item's playback.
+
+## December 10 commute intake
+
+Four evening sessions covered General, Dev, AI, and Fintech. One explicit
+wiki save captured the case for replaceable agent harness components and
+the shared-runtime example with isolated session persistence. The original
+Ramp article confirmed the byline and example.
+
+The exports recorded 16 quality incidents. General acknowledged a request
+to advance without playing the next item. General, Dev, and AI reported
+truncated item playback, and General and Dev reported duplicate output.
+The Dev sweep required a second request, the AI sweep changed prepared
+wording, and Fintech omitted all seven reading times and substituted
+paraphrases and summaries for several headlines. General and Dev also
+reported author or article claims whose source retrieval the exports could
+not establish. No explicit classifier correction was recorded.

@@ -5,10 +5,10 @@ aliases: ['Building Laminar']
 tags: ['ai-agents', 'agent-harnesses', 'durable-execution', 'temporal', 'ramp']
 wiki_slug: ramp-laminar
 created: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-10
 confidence: medium
 # prettier-ignore
-provenance: [{"source_item_id":"20261021-tldr-ai:ai-008","url":"https://builders.ramp.com/post/building-laminar"}]
+provenance: [{"source_item_id":"20261021-tldr-ai:ai-008","url":"https://builders.ramp.com/post/building-laminar"},{"source_item_id":"1a25feb11f2eb93f:005","url":"https://glass.ramp.com/news/what-every-agent-harness-is-missing"}]
 ---
 
 # Ramp Laminar
@@ -81,6 +81,26 @@ The interactive diagram was not available in that rendering. Distinguishing
 directly supported claims from discussion and unavailable details is part of
 the saved lesson.
 
+## Designing a Harness for Change
+
+Brad asked what Alexander Osmonov's article was arguing beyond the case for
+Ramp's own platform. Osmonov separates the product experience from the runtime
+that owns sessions, tool execution, context, and durability. He argues for
+keeping the model call legible and giving components explicit plugin
+boundaries so teams can replace them as requirements and model capabilities
+change. His examples include compaction becoming redundant with larger
+context windows and models taking over some tool orchestration. The commute
+discussion drew out the engineering implication: judge a harness partly by
+how much it costs to adapt after an assumption changes.
+
+The article illustrates that argument with a hypothetical acquisition team.
+Legal and HR need session data in an isolated store encrypted with a key
+their team controls. A persistence plugin can replace the shared database for
+that application while other agents keep their default storage. This
+illustrates why a customization that changes runtime state belongs at the
+persistence boundary. Osmonov demonstrates the design with Pydis and
+describes Glass writing organization-specific plugins as a future possibility.
+
 ## Source Notes
 
 [Building Laminar: Ramp's Managed Agents Platform](https://builders.ramp.com/post/building-laminar),
@@ -88,6 +108,13 @@ Sam Kronick, October 20, 2026. Saved from TLDR AI, October 21, item `ai-008`,
 with the October 25 commute's detailed discussion and verification questions.
 
 <!-- source-item-id: 20261021-tldr-ai:ai-008 -->
+
+[What every Agent Harness is missing](https://glass.ramp.com/news/what-every-agent-harness-is-missing),
+Alexander Osmonov, December 9, 2026. Saved from the December 10 TLDR General
+commute, including the discussion about replaceable runtime components and
+the isolated-persistence example.
+
+<!-- source-item-id: 1a25feb11f2eb93f:005 -->
 
 ## Related
 
