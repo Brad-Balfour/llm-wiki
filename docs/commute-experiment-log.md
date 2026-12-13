@@ -4945,3 +4945,19 @@ wording, and Fintech omitted all seven reading times and substituted
 paraphrases and summaries for several headlines. General and Dev also
 reported author or article claims whose source retrieval the exports could
 not establish. No explicit classifier correction was recorded.
+
+## December 11–12 commute intake
+
+Three sessions covered the December 11 General, Dev, and AI editions. The
+General and Dev exports recorded explicit saves for Atlas's interactive
+codebase map and tldraw's browser-based MCP integration.
+
+The exports recorded 14 quality incidents. General reported trouble
+reopening the queue, unrelated descriptions at items 8 and 10, and an
+assessment of a Bloomberg article before the article was verified. Dev
+reported a network error and garbled audio, along with a substitution of
+transformer attention for the item about human attention. AI reported a
+duplicated sweep and duplicated item playback, additions to the prepared
+wording, and a description that stopped after its opening word. Brad also
+asked for concrete examples after finding the AI item 8 explanation too
+vague. The exports recorded no explicit classifier correction.
