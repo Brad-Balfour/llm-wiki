@@ -7,10 +7,10 @@ aliases: ["Understanding is the new bottleneck","Code explainers","Literate diff
 tags: ["ai-agents","software-engineering","code-comprehension","code-review","developer-workflow","human-oversight","collaboration"]
 wiki_slug: human-understanding-in-agentic-coding
 created: 2026-08-16
-updated: 2026-09-30
+updated: 2026-12-21
 confidence: medium
 # prettier-ignore
-provenance: [{"source_item_id":"1a00013ac9bf7ecf-03","url":"https://www.geoffreylitt.com/2026/07/02/understanding-is-the-new-bottleneck?utm_source=tldrdev"},{"source_item_id":"1a066fbd74e24644-05","url":"https://martinfowler.com/rachels-ramblings/code-review.html?utm_source=tldrdev"},{"source_item_id":"20260929-tldr:general-005","url":"https://addyo.substack.com/p/the-code-nobody-reads"}]
+provenance: [{"source_item_id":"1a00013ac9bf7ecf-03","url":"https://www.geoffreylitt.com/2026/07/02/understanding-is-the-new-bottleneck?utm_source=tldrdev"},{"source_item_id":"1a066fbd74e24644-05","url":"https://martinfowler.com/rachels-ramblings/code-review.html?utm_source=tldrdev"},{"source_item_id":"20260929-tldr:general-005","url":"https://addyo.substack.com/p/the-code-nobody-reads"},{"source_item_id":"1a289102f67fe31d:6","url":"https://josephsmarr.com/2026/12/17/my-new-job-is-figuring-out-my-new-job/"}]
 ---
 
 # Human Understanding in Agentic Coding
@@ -241,6 +241,40 @@ reading grounds the source summary. Targeted recovery of the September 29–30
 shared conversation establishes the explicit save and repeated requests to
 preserve this discussion, omitted by the later bundle. The original URL remains
 available for manual sharing.
+
+## The harness as a long-term codebase steward
+
+Joseph Smarr's December 17 personal blog post, [My new job is figuring out my new job](https://josephsmarr.com/2026/12/17/my-new-job-is-figuring-out-my-new-job/),
+announces that he joined Anthropic's Claude Code team. He reports spending
+roughly 80% of his tokens refining the initial 20% in his recent Shopify
+work. Tests typically passed early, yet the design could still accumulate
+duplication, confusing abstractions and unnecessary complexity.
+
+His example is a performance-sensitive dependency graph whose traversal uses
+topological order and batched fetching. When another developer needed
+different preview behavior, an agent-generated change essentially duplicated
+the traversal. Smarr extended the original implementation to accommodate the
+requirement, avoiding two copies to maintain. He argues that cheap generation
+cannot resolve ambiguous intent or determine which existing behavior external
+callers depend on.
+
+The commute asked whether the essay offered concrete new techniques for
+heavy Claude Code users or described a research program. Smarr's proposed
+harness would retain knowledge between sessions and across engineers,
+investigate simplification opportunities between PRs, and identify consequential
+ambiguities and design trade-offs early enough to influence the work.
+These are prospective capabilities. The source confirms his team but does
+not give a specific new job title.
+
+There are practical implications today. The discussion identified explicit
+design documents and comments explaining non-obvious behavior as ways to retain
+intent. Review generated changes for structural quality, reuse and ownership
+of state even when the acceptance tests pass. Have agents surface unresolved
+requirements, significant complexity and architectural boundary changes for
+human judgment. Over the life of a codebase, these habits preserve a shared
+mental model and make subsequent work easier to plan.
+
+<!-- source-item-id: 1a289102f67fe31d:6 -->
 
 ## Related
 

@@ -7,10 +7,10 @@ aliases: ["The Coming Loop","Hidden Technical Debt of AI Systems: Agent Harness"
 tags: ["ai-agents","agent-harnesses","long-running-agents","software-factories","verification","context-management","feedback-loops"]
 wiki_slug: long-running-agent-harnesses
 created: 2026-08-24
-updated: 2026-12-02
+updated: 2026-12-21
 confidence: medium
 # prettier-ignore
-provenance: [{"source_item_id":"url_1fbd37ebeb0805e9","url":"https://openai.com/index/codex-maxxing-long-running-work/"},{"source_item_id":"url_d3b96db102288163","url":"https://leehanchung.github.io/blogs/2026/05/08/hidden-technical-debt-agent-harness/"},{"source_item_id":"url_2eece697b1d063df","url":"https://lucumr.pocoo.org/2026/6/23/the-coming-loop/"},{"source_item_id":"url_7e29fd14ca16f2a8","url":"https://www.latent.space/p/autoresearch-introspection"},{"source_item_id":"url_6becd8bc303db51e","url":"https://yegge.ai/essays/the-shape-of-things-to-come/"},{"source_item_id":"url_050f975f8d6191b8","url":"https://addyo.substack.com/p/software-factories-light-and-dark"},{"source_item_id":"1a042ecbb2412172-06","url":"https://scott-fryxell.github.io/blog/the-harness-is-the-thing/"},{"source_item_id":"1a0480e09f24878f-13","url":"https://habitat-thinking.github.io/ai-literacy-superpowers/plugins/ai-literacy-superpowers/explanation/harness-engineering/"},{"source_item_id":"1a0903454aaa91c2-06","url":"https://openai.com/index/introducing-the-agents-api/"},{"source_item_id":"dev-004","url":"https://claude.dev/blog/getting-the-most-out-of-opus-5-5/"},{"source_item_id":"20261007-tldr:general-014","url":"https://lucumr.pocoo.org/2026/10/6/codemode/"},{"source_item_id":"1a217dccefdca9ed:05","url":"https://benjamincongdon.me/blog/2026/11/25/Late-Mid-Game-Software-Engineering/"}]
+provenance: [{"source_item_id":"url_1fbd37ebeb0805e9","url":"https://openai.com/index/codex-maxxing-long-running-work/"},{"source_item_id":"url_d3b96db102288163","url":"https://leehanchung.github.io/blogs/2026/05/08/hidden-technical-debt-agent-harness/"},{"source_item_id":"url_2eece697b1d063df","url":"https://lucumr.pocoo.org/2026/6/23/the-coming-loop/"},{"source_item_id":"url_7e29fd14ca16f2a8","url":"https://www.latent.space/p/autoresearch-introspection"},{"source_item_id":"url_6becd8bc303db51e","url":"https://yegge.ai/essays/the-shape-of-things-to-come/"},{"source_item_id":"url_050f975f8d6191b8","url":"https://addyo.substack.com/p/software-factories-light-and-dark"},{"source_item_id":"1a042ecbb2412172-06","url":"https://scott-fryxell.github.io/blog/the-harness-is-the-thing/"},{"source_item_id":"1a0480e09f24878f-13","url":"https://habitat-thinking.github.io/ai-literacy-superpowers/plugins/ai-literacy-superpowers/explanation/harness-engineering/"},{"source_item_id":"1a0903454aaa91c2-06","url":"https://openai.com/index/introducing-the-agents-api/"},{"source_item_id":"dev-004","url":"https://claude.dev/blog/getting-the-most-out-of-opus-5-5/"},{"source_item_id":"20261007-tldr:general-014","url":"https://lucumr.pocoo.org/2026/10/6/codemode/"},{"source_item_id":"1a217dccefdca9ed:05","url":"https://benjamincongdon.me/blog/2026/11/25/Late-Mid-Game-Software-Engineering/"},{"source_item_id":"1a284790b125a606:013","url":"https://claude.dev/blog/rethinking-claude-code-best-practices/"}]
 ---
 
 # Long-Running Agent Harnesses
@@ -264,6 +264,43 @@ and use the evidence to decide how much manual review the task still
 needs.
 
 <!-- source-item-id: 1a217dccefdca9ed:05 -->
+
+## Move supervision from instructions into the execution environment
+
+Lydia Hallie's December 16 playbook, [Rethinking Claude Code best practices](https://claude.dev/blog/rethinking-claude-code-best-practices/),
+describes the shift from frequently steering and approving a coding agent to
+configuring the conditions under which it can complete longer tasks. The
+December 18 commute asked for the article's technically novel guidance and
+the original source alone. The intake verified the following points there.
+
+- Use prompt auditing to retire model-specific workarounds and keep only
+  instructions that still supply important project context.
+- Auto mode reviews intended commands with a separate model. In Anthropic's
+  controlled test with 1,053 paid participants, people caught about 14% of
+  deliberately planted dangerous commands and the classifier caught 89%.
+  This comparison measures detection of planted commands.
+- Deny rules match tool calls and command text. Process isolation additionally
+  limits what an approved command can access after launch. Cloud execution
+  can keep credentials outside the agent's environment.
+- Review acceptance tests before implementation. Use an end-to-end verification
+  skill and protect tests, hook scripts and settings from implementation edits.
+  The Stop hook interprets exit code 2 as a failed check to retry with feedback,
+  0 as success, and other exit codes as hook errors. Bound the retry loop.
+- Run required CI on every PR. An independent reviewer identifies defects,
+  the implementing session addresses them, and established policies govern
+  merge eligibility. Single-repository cloud sessions inherit repository
+  hooks and deny rules, while Project cloud threads do not.
+
+The commute explored how these mechanisms fit together as a supervisory
+architecture. A specification should define verifiable outcomes and give
+the implementation agent room to choose the means. Protecting the acceptance
+criteria makes that independence meaningful. For a long-running task, failure
+feedback should trigger another attempt when possible and should escalate
+when the budget or an important human decision is reached. A model may
+write the implementation and suggest checks, while the acceptance policy
+remains owned by the project. This is the discussion's synthesis.
+
+<!-- source-item-id: 1a284790b125a606:013 -->
 
 ## Related
 
