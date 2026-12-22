@@ -4961,3 +4961,19 @@ duplicated sweep and duplicated item playback, additions to the prepared
 wording, and a description that stopped after its opening word. Brad also
 asked for concrete examples after finding the AI item 8 explanation too
 vague. The exports recorded no explicit classifier correction.
+
+## December 18–21 commute intake
+
+Seven sessions covered the December 17 General, Dev, AI and Fintech editions
+and December 18 General, Dev and AI editions. Two explicit wiki saves captured
+the shift toward supervised long-running coding agents and persistent codebase
+stewardship. Both original articles were retrieved during intake.
+
+The exports recorded eight general captures and 21 quality incidents. The
+December 18 General export reported partial conversation recovery and could
+not verify earlier captures. No explicit classifier correction was recorded.
+AI and Fintech sweeps introduced unqueued headlines. Several item readings
+ended mid-sentence or continued beyond their prepared boundaries, and
+navigation sometimes acknowledged or repeated playback instead of advancing.
+Some reported original-source discussions lacked a visible successful source
+retrieval. Two sessions reported network interruptions.
