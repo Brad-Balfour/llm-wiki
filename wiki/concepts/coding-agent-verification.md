@@ -5,10 +5,10 @@ aliases: []
 tags: ['ai-agents', 'developer-tools']
 wiki_slug: coding-agent-verification
 created: 2026-11-23
-updated: 2026-12-09
+updated: 2026-12-22
 confidence: medium
 # prettier-ignore
-provenance: [{"source_item_id":"20261117-tldr-ai:ai-014","url":"https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/"},{"source_item_id":"1a22c6dc1c4140fe-item-006","url":"https://jonathannen.com/cold-cases/"},{"source_item_id":"1a255970d15c5e8e-12","url":"https://github.com/antithesishq/bombadil"},{"source_item_id":"1a25ac153762682b:003","url":"https://claude.dev/blog/our-prs-doubled-every-45-days/"},{"source_item_id":"1a25ac153762682b:012","url":"https://swizec.com/blog/if-you-liked-it-you-shoulda-put-a-linter-on-it"}]
+provenance: [{"source_item_id":"20261117-tldr-ai:ai-014","url":"https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/"},{"source_item_id":"1a22c6dc1c4140fe-item-006","url":"https://jonathannen.com/cold-cases/"},{"source_item_id":"1a255970d15c5e8e-12","url":"https://github.com/antithesishq/bombadil"},{"source_item_id":"1a25ac153762682b:003","url":"https://claude.dev/blog/our-prs-doubled-every-45-days/"},{"source_item_id":"1a25ac153762682b:012","url":"https://swizec.com/blog/if-you-liked-it-you-shoulda-put-a-linter-on-it"},{"source_item_id":"1a2989a6a16e9e4f:12","url":"https://addyo.substack.com/p/testing-for-coding-agents"}]
 ---
 
 # Coding Agent Verification
@@ -36,6 +36,35 @@ finds meaningful defects.
   serve as the oracle for a migration. Normalize irrelevant output
   differences and explicitly record intended changes. A matching result
   shows preservation of behavior for the tested inputs.
+
+## Testing for coding agents
+
+The December 22 commute saved [Addy Osmani’s Testing for coding agents](https://addyo.substack.com/p/testing-for-coding-agents)
+and requested the full taxonomy of checks. The newsletter describes automated
+verification as a feedback loop that lets coding agents discover mistakes and
+correct their own work. The saved discussion distinguishes these categories.
+
+| Verification                     | Purpose and practical use                                                                                                                                                                                                                 |
+| -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Type checking, linting and build | Catch incompatible types, violations of code rules and compilation errors early. Give the agent a fast, repeatable command with clear pass/fail results and actionable diagnostics.                                                       |
+| Unit tests                       | Check concrete expected outputs for small units of behavior. Reproduce a reported defect with a failing test before changing the implementation so the test can demonstrate the fix.                                                      |
+| Integration tests                | Exercise components with real dependencies, such as a containerized database. Use test environments or mocks when an external service cannot be controlled.                                                                               |
+| End-to-end tests                 | Exercise critical user journeys and failure paths in a running system. Check several relevant outcomes, isolate seeded fixtures, use semantic selectors and event-based waits, parallelize independent tests and investigate flaky tests. |
+| Property-based tests             | Generate inputs and shrink failures to minimal counterexamples. Check invariants such as bounds, serialization round trips, idempotence and equivalence with a simple reference implementation.                                           |
+| TLA+ model checking              | Explore possible state transitions and concurrency failures in distributed systems before implementation. Deliberately violate an invariant to check that the specification catches it, and test the resulting implementation separately. |
+
+The saved discussion also describes a Claude Code workflow. A human approves
+the user journeys, the agent implements Playwright tests incrementally, and a
+deliberate break confirms that a test can detect failure. Document the test
+commands, protect the tests from inappropriate edits, and enforce execution
+through hooks, CI and manual review. Run quick smoke tests locally and slower
+full suites in CI where appropriate.
+
+These checks support safe delegation by giving the agent observable evidence
+of its work. Product value, user experience, maintainability and security
+still require human judgment.
+
+<!-- source-item-id: 1a2989a6a16e9e4f:12 -->
 
 ## Property-based browser testing with Bombadil
 
