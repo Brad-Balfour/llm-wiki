@@ -5,10 +5,10 @@ aliases: []
 tags: ['ai-agents', 'developer-tools']
 wiki_slug: agentic-engineering-maturity
 created: 2026-11-19
-updated: 2026-11-19
+updated: 2026-12-27
 confidence: medium
 # prettier-ignore
-provenance: [{"source_item_id":"20261112-tldr:general-010","url":"https://zachwills.net/levels-of-agentic-engineering/"}]
+provenance: [{"source_item_id":"20261112-tldr:general-010","url":"https://zachwills.net/levels-of-agentic-engineering/"},{"source_item_id":"1a29da9dbceabb9e:07","url":"https://borischerny.com/ai/2026/12/21/software-singularity.html"}]
 ---
 
 # Agentic Engineering Maturity
@@ -46,3 +46,28 @@ outcome remains an open problem.
 - [Eval-Driven Development for Agents](eval-driven-development-for-agents.md)
 
 <!-- source-item-id: 20261112-tldr:general-010 -->
+
+## When implementation outruns planning
+
+<!-- source-item-id: 1a29da9dbceabb9e:07 -->
+
+Brad asked what Boris Cherny meant by [the software singularity](https://borischerny.com/ai/2026/12/21/software-singularity.html).
+Cherny describes a point where agents can finish building the current idea
+faster than people can decide what to build next. His definition requires
+no machine to surpass human intelligence. He reports that his team at
+Anthropic moved from long-range roadmaps to shared goals and individual
+discretion over execution.
+
+Cherny estimates that one Anthropic product engineer now produces what
+10–100 engineers did a few years earlier. This is his observation about
+Anthropic. His account also illustrates the limits of review. A March bug
+impaired Claude’s memory for two weeks despite human and automated checks.
+With the full code visible in a retrospective review, Opus 4.6 missed the
+bug and Opus 4.7 caught it.
+
+Brad asked what developers should do next. The discussion drew a practical
+implication from the essay. Engineers can take responsibility for a broader
+product area, choose problems, test assumptions, coordinate agents and
+improve the tests, security checks and deployment tools that every later
+change uses. Faster implementation also speeds up work on those tools,
+which can compound the gains. The essay leaves the career path open.

@@ -4988,3 +4988,31 @@ ten and three. A requested literal newsletter description was paraphrased.
 Item 2 and item 13 playback ended before the prepared strings ended. Item 12
 also ended early, but the export could not distinguish interruption from
 truncation. No explicit classifier correction was recorded.
+
+## December 23–27 commute intake
+
+Eight sessions on December 23, 24 and 26 covered the December 21 Dev and
+AI editions and the December 22 and 23 General, Dev and AI editions. Six
+wiki saves covered TasteLab, PDD Kit, the software singularity, reviewing
+types before implementation, Reverse API Engineer and transitions.dev.
+Six general captures recorded questions about Devin, an Anthropic release,
+plan pricing and use cases, and requests for literal playback and direct
+article retrieval. The exports recorded no classifier corrections.
+
+The exports recorded 25 quality incidents. On December 23, playback
+sometimes ended early or changed the prepared wording. After an advance
+request, the assistant continued the previous item. A direct jump produced
+an acknowledgment without playback. On December 24, the assistant
+mislabelled an in-depth item as headline-only, added unsolicited commentary
+and claimed it could not retrieve text already present in the queue.
+
+On December 26, repeated selector calls aborted and playback continued from
+the loaded queue. The assistant sometimes continued reading after a pause
+or advance request. Several responses ended mid-sentence. The exports leave
+the cause of those stops open, including possible user interruption.
+
+Two incidents concerned source verification. The assistant initially relied
+on indexed passages for the typed languages article. Direct navigation
+succeeded after correction. The Dev session described two repositories
+without visible evidence of successful documentation retrieval. Intake
+checked the original sources for all six saves.
