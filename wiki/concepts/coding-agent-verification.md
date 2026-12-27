@@ -5,10 +5,10 @@ aliases: []
 tags: ['ai-agents', 'developer-tools']
 wiki_slug: coding-agent-verification
 created: 2026-11-23
-updated: 2026-12-22
+updated: 2026-12-27
 confidence: medium
 # prettier-ignore
-provenance: [{"source_item_id":"20261117-tldr-ai:ai-014","url":"https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/"},{"source_item_id":"1a22c6dc1c4140fe-item-006","url":"https://jonathannen.com/cold-cases/"},{"source_item_id":"1a255970d15c5e8e-12","url":"https://github.com/antithesishq/bombadil"},{"source_item_id":"1a25ac153762682b:003","url":"https://claude.dev/blog/our-prs-doubled-every-45-days/"},{"source_item_id":"1a25ac153762682b:012","url":"https://swizec.com/blog/if-you-liked-it-you-shoulda-put-a-linter-on-it"},{"source_item_id":"1a2989a6a16e9e4f:12","url":"https://addyo.substack.com/p/testing-for-coding-agents"}]
+provenance: [{"source_item_id":"20261117-tldr-ai:ai-014","url":"https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/"},{"source_item_id":"1a22c6dc1c4140fe-item-006","url":"https://jonathannen.com/cold-cases/"},{"source_item_id":"1a255970d15c5e8e-12","url":"https://github.com/antithesishq/bombadil"},{"source_item_id":"1a25ac153762682b:003","url":"https://claude.dev/blog/our-prs-doubled-every-45-days/"},{"source_item_id":"1a25ac153762682b:012","url":"https://swizec.com/blog/if-you-liked-it-you-shoulda-put-a-linter-on-it"},{"source_item_id":"1a2989a6a16e9e4f:12","url":"https://addyo.substack.com/p/testing-for-coding-agents"},{"source_item_id":"1a29da9dbceabb9e:05","url":"https://github.com/githubnext/pdd-kit"}]
 ---
 
 # Coding Agent Verification
@@ -65,6 +65,26 @@ of its work. Product value, user experience, maintainability and security
 still require human judgment.
 
 <!-- source-item-id: 1a2989a6a16e9e4f:12 -->
+
+## Proving a rule and checking it in CI
+
+<!-- source-item-id: 1a29da9dbceabb9e:05 -->
+
+[Proof-Driven Development Kit](https://github.com/githubnext/pdd-kit) is a
+Microsoft Research and GitHub Next prototype. The developer describes a
+behavior and reviews the logical specification. The agent writes a proof
+that the implementation satisfies those rules, runs the verifier and adds
+the check to CI. A failed proof can expose a mistake in the code or a rule
+that needs clarification. External functions that the proof assumes correct
+still need explicit contracts and tests.
+
+Brad asked how widely teams had adopted the kit. The discussion reported
+896 stars, 46 forks, 707 commits and 224 new stars the previous day. Those
+unverified session figures measure interest and repository activity. The
+discussion found no evidence of widespread external production deployment.
+A practical trial would start with a bounded rule, such as when a cart
+qualifies for free shipping, and check that the proof survives a change to
+the checkout implementation.
 
 ## Property-based browser testing with Bombadil
 

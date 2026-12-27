@@ -7,10 +7,10 @@ aliases: ["Understanding is the new bottleneck","Code explainers","Literate diff
 tags: ["ai-agents","software-engineering","code-comprehension","code-review","developer-workflow","human-oversight","collaboration"]
 wiki_slug: human-understanding-in-agentic-coding
 created: 2026-08-16
-updated: 2026-12-21
+updated: 2026-12-27
 confidence: medium
 # prettier-ignore
-provenance: [{"source_item_id":"1a00013ac9bf7ecf-03","url":"https://www.geoffreylitt.com/2026/07/02/understanding-is-the-new-bottleneck?utm_source=tldrdev"},{"source_item_id":"1a066fbd74e24644-05","url":"https://martinfowler.com/rachels-ramblings/code-review.html?utm_source=tldrdev"},{"source_item_id":"20260929-tldr:general-005","url":"https://addyo.substack.com/p/the-code-nobody-reads"},{"source_item_id":"1a289102f67fe31d:6","url":"https://josephsmarr.com/2026/12/17/my-new-job-is-figuring-out-my-new-job/"}]
+provenance: [{"source_item_id":"1a00013ac9bf7ecf-03","url":"https://www.geoffreylitt.com/2026/07/02/understanding-is-the-new-bottleneck?utm_source=tldrdev"},{"source_item_id":"1a066fbd74e24644-05","url":"https://martinfowler.com/rachels-ramblings/code-review.html?utm_source=tldrdev"},{"source_item_id":"20260929-tldr:general-005","url":"https://addyo.substack.com/p/the-code-nobody-reads"},{"source_item_id":"1a289102f67fe31d:6","url":"https://josephsmarr.com/2026/12/17/my-new-job-is-figuring-out-my-new-job/"},{"source_item_id":"1a2a2d7d50caa86f:12","url":"https://jonathannen.com/typed-languages-for-ai-coding/"}]
 ---
 
 # Human Understanding in Agentic Coding
@@ -208,6 +208,33 @@ structure for future agent maintainers, sharing specifications, tests, and
 failure histories, and the risk of blaming a human who cannot refuse a release.
 These remain evaluation questions; the discussion did not establish universal
 adoption dates, regulatory permission, or a completed implementation decision.
+
+## Review the proposed contracts before implementation
+
+<!-- source-item-id: 1a2a2d7d50caa86f:12 -->
+
+Brad asked what was distinctive about [Jon Williams’s argument for typed languages](https://jonathannen.com/typed-languages-for-ai-coding/)
+on jonathannen.com. Williams treats signatures as a way to steer an agent.
+They expose the boundaries between components and give the next agent a
+starting point for understanding a call without reading every implementation.
+Williams usually reads type changes first when reviewing code. He also runs
+the TypeScript compiler before pushes so the agent can fix errors early.
+
+Brad proposed moving the architectural decision earlier, while the design is
+still cheap to change.
+
+1. **Review the proposal.** Ask the agent for the proposed types, interfaces
+   and function signatures, the affected callers and the behavior each
+   boundary should guarantee. Agree on those contracts before implementation.
+2. **Implement against the approved contracts.** Use compiler diagnostics
+   to find affected callers during refactoring. Check the behavior with
+   tests and bring any new contract decisions back for review.
+
+For example, a proposed lookup that can return an empty result makes every
+caller responsible for handling absence. A reviewer can decide at the
+signature stage whether the lookup should instead return an explicit error
+with a reason. The compiler can then identify callers that still assume
+success.
 
 ## Source Notes
 

@@ -7,10 +7,10 @@ aliases: ["Safer visual design rules"]
 tags: ["design","interfaces","accessibility","visual-hierarchy"]
 wiki_slug: interface-design-rules
 created: 2026-07-21
-updated: 2026-12-08
+updated: 2026-12-27
 confidence: medium
 # prettier-ignore
-provenance: [{"source_item_id":"url_6a9411cbc658c2c3","url":"https://anthonyhobday.com/sideprojects/saferules/"},{"source_item_id":"1a25073cb7646cfc:6","url":"https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb"}]
+provenance: [{"source_item_id":"url_6a9411cbc658c2c3","url":"https://anthonyhobday.com/sideprojects/saferules/"},{"source_item_id":"1a25073cb7646cfc:6","url":"https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb"},{"source_item_id":"1a2988ddef0f9cc4:07","url":"https://github.com/PostHog/tastelab"},{"source_item_id":"1a2a2d99174b2c76:15","url":"https://github.com/Jakubantalik/transitions.dev"}]
 ---
 
 # Interface Design Rules
@@ -61,6 +61,45 @@ the element, state the user need it serves and suggest a simpler treatment
 where the design adds little.
 
 <!-- source-item-id: 1a25073cb7646cfc:6 -->
+
+## Test a design direction before writing production code
+
+<!-- source-item-id: 1a2988ddef0f9cc4:07 -->
+
+[PostHog’s TasteLab](https://github.com/PostHog/tastelab) gives coding agents
+a free local MCP server for gathering design feedback. An agent can present
+several HTML layouts, copy variants or questions in a browser. The reviewer
+rates the options, edits text or draws on a sketch. The agent receives
+structured feedback and can revise the next batch or implement the selection.
+Claude Code, Codex and Cursor can use this loop.
+
+Brad asked how this compares with Claude Design. The commute discussion
+framed Claude Design as a separate environment for broader prototyping and
+handoff to Claude Code. TasteLab fits a short decision into the active coding
+session. PostHog’s README describes the workflow without making that comparison.
+
+## Choose motion by the change it explains
+
+<!-- source-item-id: 1a2a2d99174b2c76:15 -->
+
+The [transitions.dev repository](https://github.com/Jakubantalik/transitions.dev)
+packages reusable CSS and React recipes as coding-agent skills. Shared timing
+settings and reduced-motion support help keep interactions consistent.
+The [catalogue](https://transitions.dev/transitions/) listed 66 transitions
+on December 27, including 51 free and 15 Pro. Brad asked how to group them
+by purpose. The discussion identified seven uses.
+
+- **Navigation** shows where a tab, page, sidebar or carousel moves.
+- **Overlays** connect a dialog, drawer, tooltip or notification to its trigger.
+- **Forms** show a toggle, checkbox, slider or validation state changing.
+- **Loading and AI** signal progress with skeletons, thinking indicators or streamed text.
+- **Data changes** track counters, sorting, reordering and inserted or removed rows.
+- **Small feedback** confirms a button press, hover or successful action.
+- **Richer effects** include drag physics, confetti, image tilt and dissolves.
+
+For a sortable list, the agent can reuse a row movement recipe so the
+reader can follow an item to its new position. The same list needs a
+different cue when a new row appears.
 
 ## Source Notes
 
