@@ -7,10 +7,10 @@ aliases: ["Safer visual design rules"]
 tags: ["design","interfaces","accessibility","visual-hierarchy"]
 wiki_slug: interface-design-rules
 created: 2026-07-21
-updated: 2026-12-27
+updated: 2026-12-29
 confidence: medium
 # prettier-ignore
-provenance: [{"source_item_id":"url_6a9411cbc658c2c3","url":"https://anthonyhobday.com/sideprojects/saferules/"},{"source_item_id":"1a25073cb7646cfc:6","url":"https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb"},{"source_item_id":"1a2988ddef0f9cc4:07","url":"https://github.com/PostHog/tastelab"},{"source_item_id":"1a2a2d99174b2c76:15","url":"https://github.com/Jakubantalik/transitions.dev"}]
+provenance: [{"source_item_id":"url_6a9411cbc658c2c3","url":"https://anthonyhobday.com/sideprojects/saferules/"},{"source_item_id":"1a25073cb7646cfc:6","url":"https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb"},{"source_item_id":"1a2988ddef0f9cc4:07","url":"https://github.com/PostHog/tastelab"},{"source_item_id":"1a2a2d99174b2c76:15","url":"https://github.com/Jakubantalik/transitions.dev"},{"source_item_id":"20261228-tldr-005","url":"https://blog.mgechev.com/2026/12/23/cognitive-adaptive-ui-system1-system2/"}]
 ---
 
 # Interface Design Rules
@@ -100,6 +100,89 @@ by purpose. The discussion identified seven uses.
 For a sortable list, the agent can reuse a row movement recipe so the
 reader can follow an item to its new position. The same list needs a
 different cue when a new row appears.
+
+## Adapt the next screen to how someone is deciding
+
+<!-- source-item-id: 20261228-tldr-005 -->
+
+In [Cognitive-Adaptive UIs](https://blog.mgechev.com/2026/12/23/cognitive-adaptive-ui-system1-system2/),
+Minko Gechev describes a browser prototype for decisions that span several
+screens. The December 28 discussion asked whether it detects a shift from
+browsing to focused reading. Consider two people reading the same product
+page closely. One is imagining how the product would look at home. The other
+is checking whether its specifications justify the price. Both are paying
+attention. The second reader could benefit from a side-by-side comparison.
+
+Gechev draws on Daniel Kahneman's two modes of thought. **System 1** forms
+quick impressions through intuition and association. It keeps operating even
+when **System 2** takes on deliberate comparison, skepticism and error checking.
+**Balanced** is the prototype's intermediate estimate. The classifier estimates
+which presentation might help next. Its signals cannot establish what someone
+is thinking.
+
+### What the browser observes
+
+Brad asked which signals and metrics support the estimate. The discussion
+identified these inputs and interpretations.
+
+| Input                                      | Possible interpretation                                                                                                                                           |
+| ------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Pointer trajectories and movement patterns | Trace how someone moves between controls or pieces of information.                                                                                                |
+| Scroll cadence and progress                | Steady reading can sustain an analytical estimate.                                                                                                                |
+| Pauses and hesitation                      | A pause may mean careful reading or difficulty. Check the surrounding activity.                                                                                   |
+| Text selection and highlighting            | Marking a passage can raise the estimate for deliberate review.                                                                                                   |
+| Navigation loops and repeated A/B visits   | Returning to two options can suggest comparison.                                                                                                                  |
+| Time spent in semantic regions             | Dwell on fine print, specifications or price breakdowns gives a pause context.                                                                                    |
+| Optional facial landmarks                  | With explicit consent, MediaPipe measures changes from a three-second resting baseline, such as a furrowed brow or narrowed eyes. Raw video stays in the browser. |
+
+**Is confusion a sign of analytical thinking?** The prototype scores friction
+separately using hesitation, rapid back-and-forth scrolling and repeated edits.
+Someone struggling with a form may need simpler wording. Adding more detail
+could make the problem worse.
+
+### How the estimate changes
+
+Gechev reports that four layers of browser-side processing take under a
+millisecond. An activity-conditioned hidden Markov model tracks probabilities
+for the three states. Each update uses the previous distribution and the
+activity-dependent transition probabilities, then weights the result by the
+observed evidence and normalizes it. After at least 20 seconds of genuine
+inactivity the estimate drifts toward Balanced.
+
+A missing input, such as a mouse trajectory on a phone or a disabled camera,
+contributes log-likelihood ratios of `[0, 0, 0]` and zero confidence weight.
+The DOM labels describe the content itself. A price breakdown retains the same
+label in every layout, so expanding it cannot by itself reinforce the choice
+to expand it. Separate thresholds for switching into and out of a mode reduce
+oscillation. People can override the view manually.
+
+### What changes at navigation
+
+Comparing unfamiliar numbers is easier when the same measures line up across
+options. Showing denominators and base rates helps readers spot missing context.
+Keeping the layout stable protects the spatial cues readers hold in working
+memory. Every view keeps total prices, return terms and essential caveats visible.
+
+- **Audio shopping** moves from a photo gallery to aligned specifications,
+  isolation and distortion scales, price filters and three-year ownership costs.
+- **Travel booking** breaks out fares, taxes and mandatory fees, then shows
+  group totals, transit time and cancellation deadlines.
+- **Science reporting** adds evidence grades, sample sizes, confidence intervals,
+  searchable caveats and digital object identifiers (DOIs).
+
+The TypeScript prototype keeps sensing and classification on the device.
+Gemini Flash Live receives only compact inferred state and predicted route
+metadata. Crossing a threshold triggers background generation for the likely
+next screen. A cached directive or deterministic local fallback avoids a
+reported 200–400 ms generation delay. Fixed layout slots keep the current
+page steady until navigation.
+
+The design fits high-consideration tasks in commerce, finance, travel and
+documentation. A single-purpose tool often benefits from a fixed layout
+people can operate from memory. Gechev hand-tuned the priors and proposes
+opt-in calibration using aggregated feature windows, route transitions and
+manual overrides. Deterministic offline replay could help fit likelihood
+weights and switching thresholds. The prototype leaves their accuracy open.
 
 ## Source Notes
 
