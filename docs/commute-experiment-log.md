@@ -5016,3 +5016,35 @@ on indexed passages for the typed languages article. Direct navigation
 succeeded after correction. The Dev session described two repositories
 without visible evidence of successful documentation retrieval. Intake
 checked the original sources for all six saves.
+
+## December 27–29 commute intake
+
+Seven sessions covered the December 15, 24, 25 and 28 AI editions, December
+21 Fintech and December 25 and 28 General. The December 27 evening export
+arrived after the previous intake. All seven sessions reconciled with their
+queue and reference pairs. The single save covered Cognitive-Adaptive UIs.
+Four general captures asked for literal playback, a fuller article summary,
+product pricing and origin, and examples of compression and non-text prediction.
+There were no classifier corrections.
+
+The exports recorded 29 quality incidents. On December 27 the sweep changed
+a name, an item lost its depth label and helper calls aborted. On December
+28 the sweep dropped the item count and changed numerical details. Item
+playback included paraphrases, a change from certainty to possibility, a
+retrieval announcement in place of reading and extra commentary. Two network
+errors prompted full replays. One stop coincided with advance and pause
+requests, leaving the cause uncertain.
+
+Across all three days the assistant sometimes stopped with the complete
+string already available and described the stop as a retrieval problem.
+After correction it resumed at the missing sentences or replayed the item.
+On December 29 it also added sentences after the prepared text. The Fintech
+session reported a failed attribution lookup before a repeat returned the
+author and publisher from the reference. The AI session mispronounced
+Xinming Tu's name.
+
+The exports show detailed claims about training, licensing, pricing and
+experiments without a recorded original-source read establishing them.
+On December 28 a browser retry succeeded after the article reader failed.
+The General reference had recorded an unsuccessful author lookup. The
+original blog identifies Minko Gechev.
